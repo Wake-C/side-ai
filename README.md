@@ -18,6 +18,7 @@ Gemini and ChatGPT in a single Chromium side panel—using your own web sessions
   - **Full** — Capture a full-page (top-to-bottom) stitched `.png` screenshot and attach it (supports both normal page scroll and inner scroll containers).
 - **`+` New chat & Open in tab**: Start a fresh chat (with fresh page context) or pop the active conversation out into a full browser tab.
 - **Per-tab continuity**: Remembers your active provider and conversation URL per tab in session memory (`chrome.storage.session`), cleared automatically when the tab closes.
+- **Wide-page width control**: On full [chatgpt.com](https://chatgpt.com) and [gemini.google.com](https://gemini.google.com) web pages (never inside side panel iframes), a subtle top-right pill expands on hover or click into a floating capsule with `Native`, `Wide` (80%), and `Full` (100%) presets plus a smooth `50%–100%` slider. Uses Shadow DOM, adapts to light and dark themes, and syncs live across tabs.
 
 ## Install (Load Unpacked)
 
@@ -51,7 +52,7 @@ If your browser already uses `⌘B` / `Ctrl+B` (for example, to toggle the bookm
   - `gemini.google.com`: removes `X-Frame-Options` (preserves Gemini's `Content-Security-Policy`).
   - `chatgpt.com`: replaces `Content-Security-Policy` with `frame-ancestors chrome-extension://<this-extension-id>`.
   Normal tabs, login domains, and other websites are unaffected.
-- **In-memory tab state only**: Per-tab conversation URLs are stored in `chrome.storage.session` (never written to disk) and deleted when the tab closes. Only your last-selected provider name (`gemini` or `chatgpt`) is saved in `localStorage`.
+- **In-memory tab state only**: Per-tab conversation URLs are stored in `chrome.storage.session` (never written to disk) and deleted when the tab closes. Only your last-selected provider name (`gemini` or `chatgpt`) is saved in `localStorage`, and your optional wide-page width preference (`sideAiWideWidth`, `null` or `50`–`100`) is saved in `chrome.storage.local`.
 
 ## Browser Compatibility
 
