@@ -1,91 +1,83 @@
-# Side AI
+<div align="center">
+  <img src="icons/icon128.png" width="84" alt="Side AI" />
+  <h1>Side AI</h1>
+  <p><strong>Gemini and ChatGPT in a Chromium side panel, with adjustable width for full web pages</strong></p>
+  <p><a href="README.md">中文</a> · English · <a href="https://wake-c.github.io/projects/side-ai/">Website</a></p>
+  <p>
+    <a href="https://github.com/Wake-C/side-ai/releases/latest"><img src="https://img.shields.io/badge/version-v1.3.0-1d4ed8?style=flat-square" alt="Version v1.3.0" /></a>
+    <img src="https://img.shields.io/badge/platform-Chromium%20MV3-4b5563?style=flat-square" alt="Chromium MV3" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4b5563?style=flat-square" alt="MIT License" /></a>
+  </p>
+</div>
 
-[中文](README.md) | English · [Project Page](https://wake-c.github.io/projects/side-ai/)
-
-Gemini and ChatGPT in a single Chromium side panel—plus a draggable wide-page width control for full ChatGPT and Gemini web pages. Uses your own web sessions, with zero API keys, zero build step, and zero third-party backend.
-
-![Side AI side-by-side preview](docs/screenshot.png)
-
-*Side panel beside a webpage, showing the 42px bottom dock (`Gemini | ChatGPT`, `Page`, `Select`, `Shot`, `Full`, `+`, and Open in tab) and attached page context. The assistant pane uses a sanitized preview UI.*
+<p align="center">
+  <img src="docs/screenshot.png" alt="Side AI side panel beside a webpage" />
+</p>
+<p align="center"><sub>Side panel beside a webpage with a sanitized assistant preview</sub></p>
 
 ## Features
 
-### 1. Side Panel
+- **Dual-provider panel**: Switch between Gemini and ChatGPT from a 42px bottom dock using your web sessions
+- **Auto-attach context**: New chats (`+`) attach the active page as Markdown and a visible-tab screenshot
+- **Manual capture actions**: Attach full Markdown (`Page`), selected text (`Select`), viewport (`Shot`), or stitched page (`Full`)
+- **Per-tab session state**: Keep provider and chat URL per tab in memory, cleared on close, with pop-out
+- **Wide-page width control**: Set `Native`, `80%`, `100%`, or drag `50%–100%` on full ChatGPT and Gemini pages
+- **Local, no backend**: Zero API keys, zero build step, and zero telemetry; nothing routes through a server
 
-- **42px bottom dock**: Compact toolbar that adapts to narrow panel widths, with automatic light and dark themes.
-- **`Gemini | ChatGPT` switcher**: Switch between [gemini.google.com](https://gemini.google.com) and [chatgpt.com](https://chatgpt.com) without leaving your current tab.
-- **Auto-attach on fresh chats**: Opening a new chat (`+`) automatically attaches the active webpage as Markdown and a visible-tab PNG screenshot to the composer.
-- **Manual context actions**:
-  - **Page** — Extract the active page's full content as a `.md` file and attach it.
-  - **Select** — Insert highlighted text from the active page (including inputs and iframes, excluding password fields) wrapped in a Markdown code fence.
-  - **Shot** — Capture the visible tab as a `.png` file and attach it.
-  - **Full** — Capture a full-page (top-to-bottom) stitched `.png` screenshot and attach it (supports normal page scroll and inner scroll containers).
-- **Per-tab continuity & Pop out**: Remembers your active provider and conversation URL per tab in session memory (`chrome.storage.session`), cleared automatically when the tab closes. Pop the active conversation out into a full browser tab at any time.
+<p align="center">
+  <img src="docs/screenshot-wide.png" alt="Side AI wide-page width control on ChatGPT" />
+</p>
+<p align="center"><sub>Expanded capsule on a full ChatGPT page widening the column from 768px to 1,031px (90%), rendered with <code>wide-page.js</code></sub></p>
 
-### 2. Wide-Page Width Control
+## Install
 
-Full [chatgpt.com](https://chatgpt.com), [chat.openai.com](https://chat.openai.com), and [gemini.google.com](https://gemini.google.com) pages constrain conversations to a narrow centered column (~708–768px). Side AI includes a built-in width control so tables, code blocks, and long threads use your screen cleanly.
+Requires a Chromium browser with `chrome.sidePanel` (Chromium 114 or later).
 
-![Side AI wide-page width control preview](docs/screenshot-wide.png)
+1. Download `side-ai-v1.3.0.zip` from [GitHub Releases](https://github.com/Wake-C/side-ai/releases/latest) and unzip it, or clone the repo:
+   ```sh
+   git clone https://github.com/Wake-C/side-ai.git
+   ```
+2. Open `chrome://extensions` (`brave://extensions` on Brave, `edge://extensions` on Edge) and enable Developer mode.
+3. For a new install, click Load unpacked and pick the folder with `manifest.json`. To update, replace the files and click Reload.
+4. Sign in to [gemini.google.com](https://gemini.google.com) or [chatgpt.com](https://chatgpt.com) in a regular tab.
 
-*Expanded top-right floating capsule on a full ChatGPT page (rendered with the actual `wide-page.js` widget on a sanitized preview UI), widening the conversation column, comparison table, code block, and composer from native `768px` to `1,031px` (`90%`).*
+The default shortcut is `⌘B` on macOS or `Ctrl+B` on Windows and Linux. Reassign it at `chrome://extensions/shortcuts` if it conflicts with another command.
 
-- **Zero clutter by default**: Docks as a quiet `30px` translucent pill in the upper-right margin below the header—clear of header buttons, scroll-to-bottom buttons, and the composer even at `100%` width.
-- **Hover or click to expand**: Opens into a compact capsule with **`Native`**, **`Wide` (80%)**, and **`Full` (100%)** presets, a draggable **`50%–100%` slider**, and a live percentage readout. Press `Esc` or click outside to collapse.
-- **Consistent responsive layout**: Widens conversation threads, user bubbles, tables, code blocks, and the composer together while staying responsive to sidebar toggles and window resizes without horizontal scrollbars.
-- **Isolated & theme-adaptive**: Runs inside a Shadow DOM using pure DOM/SVG APIs (zero `innerHTML`, compliant with Gemini's Trusted Types CSP) and automatically follows each site's light or dark theme.
-- **Instant cross-tab sync**: Stores your width preference in `chrome.storage.local` (`sideAiWideWidth`) and syncs changes live across open ChatGPT and Gemini tabs via `chrome.storage.onChanged`.
-- **Never touches side-panel iframes**: Strictly limited to top-level pages via both `"all_frames": false` in `manifest.json` and a runtime `window.top !== window.self` guard.
+<details>
+<summary><strong>Wide-page control details</strong></summary>
 
-## Install / Update (Load Unpacked)
+- Runs only on top-level `chatgpt.com`, `chat.openai.com`, and `gemini.google.com` pages. Both `"all_frames": false` in `manifest.json` and a runtime `window.top !== window.self` check keep side-panel iframes untouched.
+- Docks as a `30px` translucent pill below the top-right header. Hover or click to open `Native`, `Wide` (80%), and `Full` (100%) presets plus a draggable `50%–100%` slider. Press `Esc` or click outside to close.
+- Widens threads, user bubbles, tables, code blocks, and the composer together while adapting to sidebar toggles and window resizes without horizontal scrollbars.
+- Renders inside a Shadow DOM using pure DOM/SVG APIs (no `innerHTML`, compliant with Gemini's Trusted Types CSP) and follows each site's light or dark theme.
+- Saves the width in `chrome.storage.local` (`sideAiWideWidth`) and syncs changes across open tabs via `chrome.storage.onChanged`.
 
-Side AI is a zero-build Manifest V3 extension (current release: **v1.3.0**).
+</details>
 
-1. Get the extension using either method:
-   - **Download a release (recommended):** Grab `side-ai-v1.3.0.zip` (or the latest `side-ai-v*.zip`) from [GitHub Releases](https://github.com/Wake-C/side-ai/releases/latest) and unzip it.
-   - **Clone from source:**
-     ```sh
-     git clone https://github.com/Wake-C/side-ai.git
-     ```
-2. Open your browser's extensions page:
-   - Chrome / Chromium / Arc: `chrome://extensions`
-   - Brave: `brave://extensions`
-   - Edge: `edge://extensions`
-3. Enable **Developer mode** (top right).
-4. **New install:** Click **Load unpacked** and select the folder containing `manifest.json`.  
-   **Update:** Replace the files in your unpacked folder and click **Reload** on Side AI.
-5. Sign in to [gemini.google.com](https://gemini.google.com) and/or [chatgpt.com](https://chatgpt.com) in a normal browser tab if you are not already signed in.
+<details>
+<summary><strong>Privacy, framing rules, and local state</strong></summary>
 
-### Keyboard Shortcut
-
-The default toggle shortcut is **`⌘B`** (macOS) or **`Ctrl+B`** (Windows / Linux).
-
-If your browser already uses `⌘B` / `Ctrl+B` (for example, to toggle the bookmarks bar), reassign it at `chrome://extensions/shortcuts` (or `brave://extensions/shortcuts` / `edge://extensions/shortcuts`).
-
-## Privacy & Security
-
-- **Zero telemetry and zero third-party servers**: No analytics, no tracking, and no intermediary backend. Everything runs locally in your browser.
-- **What gets sent, and where**: On fresh chats (or when you click **Page**, **Select**, **Shot**, or **Full**), Side AI extracts the active tab's text, selection, or screenshot and attaches it directly to your own logged-in Gemini or ChatGPT web session. Nothing is sent automatically—files are attached to the composer before you press Send.
-- **Extension-scoped framing rules**: To embed Gemini and ChatGPT inside the side panel, `background.js` installs two dynamic `declarativeNetRequest` rules scoped strictly to `initiatorDomains: [chrome.runtime.id]` and `resourceTypes: ["sub_frame"]`:
-  - `gemini.google.com`: removes `X-Frame-Options` (preserves Gemini's `Content-Security-Policy`).
+- No analytics, no tracking scripts, and no intermediary backend.
+- Content is read only on new chats or when you click `Page`, `Select`, `Shot`, or `Full` (selection excludes password fields) and attached to your logged-in Gemini or ChatGPT composer. Nothing submits until you press Send.
+- To frame both sites inside the side panel, `background.js` installs two dynamic `declarativeNetRequest` rules scoped to `initiatorDomains: [chrome.runtime.id]` and `resourceTypes: ["sub_frame"]`:
+  - `gemini.google.com`: removes `X-Frame-Options` and keeps Gemini's `Content-Security-Policy`.
   - `chatgpt.com`: replaces `Content-Security-Policy` with `frame-ancestors chrome-extension://<this-extension-id>`.
-  Normal tabs, login domains, and other websites are unaffected.
-- **Minimal local state**:
-  - `chrome.storage.session` — per-tab active provider and conversation URL (memory-only, deleted when the tab closes).
-  - `localStorage` — last-selected provider name (`gemini` or `chatgpt`).
-  - `chrome.storage.local` — optional wide-page width preference (`sideAiWideWidth`: `null` for Native, or `50`–`100`).
+  - Regular tabs, login domains, and other sites are unaffected.
+- Local state is limited to:
+  - `chrome.storage.session`: per-tab active provider and conversation URL (memory-only, removed on tab close).
+  - `localStorage`: last-selected provider (`gemini` or `chatgpt`).
+  - `chrome.storage.local`: optional `sideAiWideWidth` preference (`null` for Native, or `50`–`100`).
 
-## Browser Compatibility
+</details>
 
-Side AI requires a Chromium-based browser with Manifest V3 and the `chrome.sidePanel` API (Chromium 114+):
+<details>
+<summary><strong>Browser compatibility and restricted pages</strong></summary>
 
-- **Google Chrome** — Supported
-- **Brave** — Supported
-- **Microsoft Edge** — Supported
-- **Arc / Chromium** — Supported (shortcut or side panel behavior may follow browser-specific sidebar settings)
-- **Firefox / Safari** — Not supported (requires Chromium `chrome.sidePanel` and `declarativeNetRequest` APIs)
+- Supported on Google Chrome, Brave, Microsoft Edge, and Arc / Chromium (114+). Shortcut and sidebar behavior follow browser settings.
+- Not supported on Firefox or Safari (requires `chrome.sidePanel` and `declarativeNetRequest`).
+- Browsers block extension scripts on internal pages (`chrome://`, `edge://`, `brave://`, `about:`), extension stores, and `file://` URLs unless file access is enabled. Auto-attach skips those pages, and manual actions show a notice.
 
-> **Note on restricted pages**: Browsers block extensions from scripting internal pages (`chrome://`, `edge://`, `brave://`, `about:`), extension stores, and `file://` URLs (unless "Allow access to file URLs" is enabled in extension settings). Side AI skips auto-attach on restricted pages and prompts you to switch to a web page on manual actions.
+</details>
 
 ## License
 
